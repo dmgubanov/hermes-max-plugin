@@ -1,0 +1,53 @@
+name: max-platform
+label: MAX
+kind: platform
+version: 1.0.0
+description: >
+  MAX messenger gateway adapter for Hermes Agent.
+  Connects via Webhook — Hermes runs a local HTTP server and MAX sends
+  message events to it. Requires a reverse proxy (nginx/Caddy) with HTTPS
+  in front for production use.
+
+  MAX (https://max.ru) — российский мессенджер от VK Group с публичным
+  Bot API, аналогичным Telegram. Подключение к платформе доступно только
+  для юрлиц и ИП — резидентов РФ.
+author: Hermes Agent
+requires_env:
+  - name: MAX_BOT_TOKEN
+    description: "Токен бота из платформы MAX для партнёров: Чат-боты → Интеграция → Получить токен"
+    prompt: "MAX bot token"
+    url: "https://business.max.ru/self"
+    password: true
+  - name: MAX_WEBHOOK_URL
+    description: "Публичный HTTPS URL для приёма webhook-событий от MAX (например, https://your-domain.com/max/webhook)"
+    prompt: "Webhook URL (HTTPS)"
+    password: false
+optional_env:
+  - name: MAX_ALLOWED_USERS
+    description: "Comma-separated numeric user IDs allowed to interact with the bot. Without this, anyone can DM the bot."
+    prompt: "Allowed user IDs (comma-separated)"
+    password: false
+  - name: MAX_WEBHOOK_SECRET
+    description: "Секрет для проверки заголовка X-Max-Bot-Api-Secret (рекомендуется)"
+    prompt: "Webhook secret (or empty)"
+    password: true
+  - name: MAX_WEBHOOK_PORT
+    description: "Локальный порт для приёма webhook-событий (по умолчанию: 8790)"
+    prompt: "Webhook local port"
+    password: false
+  - name: MAX_WEBHOOK_HOST
+    description: "Локальный хост для HTTP-сервера (по умолчанию: 127.0.0.1)"
+    prompt: "Webhook listen host"
+    password: false
+  - name: MAX_API_BASE_URL
+    description: "Базовый URL API (по умолчанию: https://platform-api.max.ru)"
+    prompt: "API base URL"
+    password: false
+  - name: MAX_HOME_CHANNEL
+    description: "Default chat for cron / notification delivery"
+    prompt: "Home channel chat ID (or empty)"
+    password: false
+  - name: MAX_ALLOW_ALL_USERS
+    description: "Allow any user to talk to the bot (dev only — disables allowlist)"
+    prompt: "Allow all users? (true/false)"
+    password: false
